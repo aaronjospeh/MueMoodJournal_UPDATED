@@ -1,0 +1,141 @@
+.mood-emotion-section {
+  padding: 80px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+  text-align: left;
+}
+
+.mood-emotion-section .section-title {
+  text-align: left;
+  font-size: 2.5rem;
+  color: var(--color-text-primary);
+  margin: 0 0 10px 0;
+  font-weight: 700;
+}
+
+.mood-emotion-section .section-subtitle {
+  text-align: left;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 36px 0;
+}
+
+/* Horizontal marquee pills */
+.emotion-marquee {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  padding: 6px 0;
+  cursor: grab;
+  touch-action: pan-y;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.emotion-marquee::-webkit-scrollbar {
+  display: none;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 48px;
+  width: max-content;
+  user-select: none;
+}
+
+.emotion-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  width: 420px;
+  flex: 0 0 420px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.emotion-pill:hover {
+  transform: translateY(-4px);
+}
+
+.emotion-pill-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.emotion-pill-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.emotion-pill-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.emotion-pill-desc {
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.4;
+}
+
+/* Tone variants to match the sample palette */
+.tone-happy {
+  background: linear-gradient(135deg, #b6a261, #c6b57a);
+}
+
+.tone-sad {
+  background: linear-gradient(135deg, #7189a2, #6e8aa7);
+}
+
+.tone-mad {
+  background: linear-gradient(135deg, #9d6c73, #b07a82);
+}
+
+.tone-calm {
+  background: linear-gradient(135deg, #7ca48a, #8bb794);
+}
+
+.tone-bored {
+  background: linear-gradient(135deg, #9a839a, #a895a8);
+}
+
+.more-pill {
+  background: linear-gradient(135deg, #5458d9, #7a7df2);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .mood-emotion-section {
+    padding: 60px 16px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .emotion-pill {
+    width: 220px;
+    flex: 0 0 220px;
+    padding: 14px 16px;
+  }
+}

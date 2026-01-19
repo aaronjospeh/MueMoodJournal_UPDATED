@@ -1,0 +1,112 @@
+.importance-section {
+  padding: 80px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Large hero-style card matching the image */
+.importance-card {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* LEFT SIDE - TEXT CONTENT */
+.importance-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.importance-title {
+  text-align: left;
+  font-size: 2.5rem;
+  color: var(--color-text-primary);
+  margin: 0 0 10px 0;
+  font-weight: 700;
+}
+
+.importance-text{
+  text-align: left;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 36px 0;
+}
+
+.importance-cta {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Button styling - positioned bottom right after paragraph */
+.importance-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: #CBAACB;
+  color: white;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 200ms ease;
+  box-shadow: 0 8px 20px rgba(221, 170, 251, 0.3);
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  width: fit-content;
+}
+
+.importance-btn:hover {
+  background: #CBAACB;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(221, 170, 251, 0.5);
+  color: white
+}
+
+.importance-footer {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 0;
+}
+
+.importance-footer .importance-text {
+  margin: 0;
+  flex: 1;
+}
+
+.importance-footer .importance-btn {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .importance-title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .importance-section {
+    padding: 60px 16px;
+  }
+
+  .importance-title {
+    font-size: 1.8rem;
+  }
+
+  .importance-text {
+    font-size: 0.95rem;
+  }
+
+  .importance-btn {
+    padding: 12px 28px;
+    font-size: 0.95rem;
+  }
+}

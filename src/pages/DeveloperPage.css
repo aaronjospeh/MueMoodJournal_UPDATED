@@ -1,0 +1,344 @@
+/* Developer Page Section */
+.developer-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+  background-color: transparent;
+  margin-top: 96px;
+}
+
+.dev-bubble-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dev-bubble {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.08;
+  filter: blur(40px);
+  animation: float 6s ease-in-out infinite;
+}
+
+.dev-bubble-1 {
+  width: 350px;
+  height: 350px;
+  background: #FADADD;
+  top: 10%;
+  right: 5%;
+  animation-duration: 15s;
+}
+
+.dev-bubble-2 {
+  width: 280px;
+  height: 280px;
+  background: #CBAACB;
+  bottom: 20%;
+  left: 10%;
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+
+.dev-bubble-3 {
+  width: 250px;
+  height: 250px;
+  background: #B8B8D1;
+  top: 40%;
+  left: 8%;
+  animation-duration: 16s;
+}
+
+.dev-bubble-4 {
+  width: 320px;
+  height: 320px;
+  background: #E8D5E8;
+  bottom: 10%;
+  right: 15%;
+  animation-duration: 20s;
+  animation-direction: reverse;
+}
+
+.dev-bubble-5 {
+  width: 290px;
+  height: 290px;
+  background: #F0D8E8;
+  top: 50%;
+  right: 3%;
+  animation-duration: 17s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-30px) scale(1.05);
+  }
+}
+
+.developer-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  padding-left: 75px;
+  padding-right: 75px;
+}
+
+.dev-title {
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 30px;
+  text-align: left;
+  letter-spacing: -0.5px;
+}
+
+.dev-intro-box {
+  margin-bottom: 30px;
+}
+
+.dev-intro-box p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.dev-description-box {
+  border: 2px solid rgba(203, 170, 203, 0.3);
+  border-radius: 30px;
+  padding: 35px 45px;
+  margin-bottom: 60px;
+  backdrop-filter: blur(8px);
+  box-shadow: #CBAACB 0px 0px 25px, #FADADD 0px 0px 75px;
+}
+
+.dev-description-box p {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.developers-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 50px;
+  width: 100%;
+}
+
+.dev-card {
+  position: relative;
+  border-radius: 25px;
+  padding: 30px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 50%;
+}
+
+/* Odd cards (1st, 3rd, 5th...) aligned left */
+.dev-card:nth-child(odd) {
+  align-self: flex-start;
+}
+
+/* Even cards (2nd, 4th, 6th...) aligned right */
+.dev-card:nth-child(even) {
+  align-self: flex-end;
+}
+
+
+/* Positioned label backgrounds for each card */
+.dev-card-1::before,
+.dev-card-2::before,
+.dev-card-3::before,
+
+
+.dev-card-header {
+  font-size: 1.5rem;
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 15px 0;
+  text-align: center;
+  width: 100%;
+}
+
+.dev-card:nth-child(odd) .dev-card-header {
+  text-align: left;
+  margin-left: 96px;
+  margin-bottom: 24px;
+}
+
+.dev-card:nth-child(even) .dev-card-header {
+  text-align: right;
+  margin-right: 96px;
+  margin-bottom: 24px;
+}
+
+.dev-image-wrapper {
+  width: 380px;
+  height: 380px;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(248, 216, 224, 0.8), 0 0 50px rgba(178, 201, 215, 0.6);
+}
+
+.dev-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+
+.dev-info {
+  background: #CBAACB;
+  padding: 15px 30px;
+  border-radius: 50px;
+  display: inline-block;
+  text-align: center;
+  margin-top: -40px;
+  position: relative;
+  z-index: 2;
+}
+
+.dev-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 2px 0;
+  text-align: center;
+}
+
+.dev-card:nth-child(odd) .dev-info {
+  align-self: flex-end;
+}
+
+.dev-card:nth-child(even) .dev-info {
+  align-self: flex-start;
+}
+
+.dev-role {
+  font-size: 1.2rem;
+  color: #ffffff;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.dev-description {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .developer-section {
+    margin-top: 80px;
+  }
+
+  .developer-content {
+    padding: 40px 30px;
+  }
+
+  .dev-title {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+  }
+
+  .dev-intro-box,
+  .dev-description-box {
+    padding: 25px 30px;
+  }
+
+  .dev-intro-box p,
+  .dev-description-box p {
+    font-size: 1rem;
+  }
+
+  .developers-grid {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .dev-card {
+    width: 100%;
+  }
+
+  .dev-card:nth-child(odd),
+  .dev-card:nth-child(even) {
+    align-self: center;
+  }
+
+  .dev-image-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+
+  .dev-name {
+    font-size: 1.2rem;
+  }
+
+  .dev-role {
+    font-size: 0.9rem;
+  }
+
+  /* Hide bubble labels on mobile */
+  .dev-card-1::before,
+  .dev-card-2::before,
+  .dev-card-3::before,
+  .dev-card-4::before {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .developer-content {
+    padding: 30px 20px;
+  }
+
+  .dev-title {
+    font-size: 2rem;
+  }
+
+  .dev-bubble {
+    opacity: 0.05;
+  }
+
+  .developers-grid {
+    gap: 20px;
+  }
+
+  .dev-card {
+    padding: 20px;
+  }
+
+  .dev-description-box {
+    padding: 20px;
+  }
+
+  .dev-intro-box p,
+  .dev-description-box p {
+    font-size: 0.95rem;
+  }
+}

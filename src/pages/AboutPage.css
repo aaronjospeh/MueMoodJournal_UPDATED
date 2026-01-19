@@ -1,0 +1,145 @@
+/* --- About Us Section Layout --- */
+.about-us-section {
+    position: relative; 
+    min-height: 100vh; 
+    padding: 0; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: visible;
+    background-color: transparent; /* Inherits the dark page background */
+    transition: all 0.3s ease;
+    margin-top: 96px;
+}
+
+.about-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    grid-template-areas: 
+        "title"
+        "description"
+        "developer"; 
+    grid-template-columns: 1fr;
+    gap: 30px; 
+    padding: 0 75px;
+    max-width: 800px; 
+}
+
+.about-title {
+    grid-area: title;
+    text-align: left;
+    margin-top: 0;
+    margin-bottom: 40px;
+}
+
+.description-box {
+    grid-area: description;
+    background-color: rgba(30, 30, 30, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    padding: 40px;
+    text-align: left;
+    line-height: var(--line-height-paragraph);
+    box-shadow: #CBAACB 0px 0px 25px, #FADADD 0px 0px 75px;
+    background-color: transparent;
+}
+
+.description-box p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+}
+
+.vision-mission {
+    margin-top: 36px;
+    margin-bottom: 36px;
+    grid-area: vision-mission;
+    
+}
+
+.vm-title {
+    text-align: right;
+    font-size: 2.6rem;
+    margin: 0 0 40px 0;
+    font-weight: 700;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.vm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.vm-card {
+    background: rgba(40, 40, 45, 0.75);
+    border-radius: 36px;
+    padding: 28px 32px;
+    box-shadow: #CBAACB 0px 0px 25px, #FADADD 0px 0px 75px;
+    color: #fff;
+    /* Tambahkan efek glow */
+    transition: box-shadow 0.3s;
+}
+
+.vm-card-title {
+    font-size: 1.8rem;
+    margin: 0 0 16px 0;
+    font-weight: 700;
+}
+
+.vm-card-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    opacity: 0.95;
+    margin: 0;
+}
+
+.developer-btn-container {
+    grid-area: developer;
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center; 
+    padding-top: 40px; 
+}
+
+.developer-btn {
+    background: linear-gradient(135deg, #FADADD, #CBAACB);
+    border: none;
+    border-radius: 30px;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: white;
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-width: 200px;
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    margin-top: 24px;
+    text-decoration: none; /* HILANGKAN GARIS BAWAH */
+}
+
+.developer-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(248, 216, 224, 0.3);
+    text-decoration: none; /* pastikan tetap tanpa garis bawah saat hover */
+}
+
+.developer-btn .mue-logo-inside-btn {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+}
+
+/* Bubble Positions specific to the About Section's viewport */
+.bg-circles-container .circle-3 {
+    bottom: 5%; /* Anchor near the bottom of the About section */
+    left: 25%;
+    background: radial-gradient(circle, #f0f0f0 0%, transparent 70%); 
+    animation: float3 12s ease-in-out infinite alternate;
+    opacity: 0.15;
+}

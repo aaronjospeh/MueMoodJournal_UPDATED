@@ -1,0 +1,184 @@
+/* src/components/LoginPage.css */
+.login-page-container {
+    min-height: calc(100vh - 80px); /* Account for the fixed header padding */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 0;
+    position: relative;
+    z-index: 1; /* Keep it above background bubbles */
+}
+
+.login-form-box {
+    /* make background transparent / frosted glass */
+    background: rgba(255, 255, 255, 0.03); /* very translucent base so content remains legible */
+    backdrop-filter: blur(8px);            /* frosted effect on supported browsers */
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.06); /* subtle border to separate from background */
+    padding: 48px;              /* increased padding for a roomier form */
+    border-radius: 16px;
+    box-shadow: 
+        0 0 32px rgba(255, 199, 205, 0.85),
+        0 0 90px rgba(150, 169, 200, 0.85);
+    width: 100%;
+    max-width: 520px;           /* larger form width */
+    text-align: center;
+    position: relative; /* ensure stacking context */
+    z-index: 2;          /* appear above bubble background */
+}
+
+.login-form-box h2 {
+    color: var(--color-text-primary);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.login-form-box p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 48px;
+    font-size: 1rem;
+}
+
+.login-form-box input {
+    display: block;
+    width: 90%;
+    padding: 12px;
+    margin: 0 auto 24px; /* same bottom spacing for both inputs */
+    border: 1px solid #F7F8F9;
+    border-radius: 12px;
+    background-color: #F7F8F9;
+    color: var(--color-text-secondary);
+    font-size: 1em;
+    font-weight: 100;
+    box-sizing: border-box;
+}
+
+/* Align form labels (username / password titles) with inputs and add spacing */
+.login-form-box label {
+    display: block;
+    width: 90%;
+    margin: 0 auto 8px;   /* match inputs and add spacing below label */
+    text-align: left;
+    box-sizing: border-box;
+    color: var(--color-text-primary);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+/* Make anchors inside the login box occupy the same visual width as inputs,
+   and left-align text. Per-link spacing is handled by .form-links. */
+.login-form-box a {
+    display: block;
+    width: 90%;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+/* Ensure forgot password uses the requested color */
+.forgot-password-link {
+    color: #CBAACB;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 200;
+}
+
+.forgot-password-link:hover {
+    color: #ddaafb;
+    cursor: pointer;
+}
+
+/* Register link styling */
+.signup-link {
+    color: var(--color-text-primary);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 200;
+    transition: color 150ms ease;
+}
+
+.signup-link:hover {
+    color: #ddaafb;      /* match forgot-password hover color */
+    cursor: pointer;
+}
+
+/* keep spacing container for links close to form and above button */
+.form-links {
+    width: 90%;
+    margin: 8px auto 20px;
+    box-sizing: border-box;
+}
+
+.form-links a {
+    margin: 16px 0;        /* spacing between links */
+}
+
+/* Submit button styling */
+.submit-login-btn {
+    width: 75%;
+    padding: 12px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    /* Use your accent colors for the submit button */
+    background: var(--color-button-bg);
+    color: var(--color-text-primary);
+    transition: color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.submit-login-btn:hover {
+    color: var(--color-light-fg); /* lighter text color on hover */
+    cursor: pointer;
+    transform: translateY(-2px);
+}
+
+.password-wrapper {
+    position: relative;
+    width: 90%;
+    margin: 0 auto 24px;
+    box-sizing: border-box;
+    display: block;
+}
+
+/* ensure input keeps consistent box sizing */
+.password-wrapper input {
+    width: 100%;
+    padding: 12px;
+    padding-right: 48px;
+    margin-bottom: 0;
+    border: 1px solid #F7F8F9;
+    border-radius: 12px;
+    background-color: #F7F8F9;
+    color: var(--color-text-secondary);
+    font-size: 1em;
+    font-weight: 100;
+    box-sizing: border-box;
+    line-height: 1.2; /* ensure consistent internal layout */
+}
+
+/* center the icon vertically inside any password input */
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%); /* reliable centering */
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #ddaafb;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 150ms ease;
+    opacity: 1;
+    visibility: visible;
+}

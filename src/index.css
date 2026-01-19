@@ -1,0 +1,176 @@
+/* --- 0. Design System Variables --- */
+:root {
+  /* Colors */
+  --color-dark-bg: #272727; 
+  --color-light-fg: #F0F2F5; 
+  --color-accent-1-light: #F8D8E0; 
+  --color-accent-2-light: #B2C9D7; 
+  --color-text-primary: #FFFFFF; 
+  --color-text-secondary: #333; 
+  --color-button-bg: #7a667a;
+
+  /* Typography */
+  --font-family: 'Nunito', sans-serif;
+  --line-height-paragraph: 1.6; 
+  --font-size-logo-name: 1.8rem;
+  --logo-icon-size: 50px;
+}
+
+/* --- 0. Global Reset & Typography --- */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-dark-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  box-sizing: border-box;
+  overflow-x: hidden; 
+}
+
+/* Base styles for headings */
+h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+
+h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-top: 50px;
+}
+
+p {
+  line-height: var(--line-height-paragraph);
+  font-size: 1.1rem;
+}
+
+/* --- Global Layout & Wrapper --- */
+.landing-page {
+  min-height: 100vh;
+  padding-top: 80px; /* Space for the fixed header */
+}
+
+.content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px; 
+  position: relative;
+  z-index: 1; 
+}
+
+html {
+    scroll-behavior: smooth; /* <-- KEY CHANGE */
+}
+
+/* --- Continuous Background Bubbles (Global) --- */
+/* Make container fixed and slightly larger than viewport so bubbles can't be clipped */
+.bg-circles-container {
+    position: fixed;
+    top: -20vh;      /* extend above the viewport */
+    left: -10vw;     /* extend left */
+    right: -10vw;    /* extend right */
+    bottom: -20vh;   /* extend below viewport to avoid bottom clipping */
+    height: calc(100vh + 40vh); /* matches top/bottom extension */
+    width: calc(100vw + 20vw);  /* matches left/right extension */
+    pointer-events: none;
+    z-index: 0; 
+    overflow: visible; 
+}
+
+/* Single bubble base (keeps earlier .bubble rules but ensure transforms are not clipped) */
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(248, 216, 224, 0.15), rgba(178, 201, 215, 0.15));
+    filter: blur(20px);
+    pointer-events: none;
+    z-index: 0;
+    box-shadow: 
+        0 0 25px rgba(255, 199, 205, 0.8),
+        0 0 75px rgba(150, 169, 200, 0.8);
+    transform-origin: center;
+}
+
+/* --- Subtle Background Bubbles --- */
+.bubble-1 {
+    width: 300px;
+    height: 300px;
+    top: 20%;
+    left: 10%;
+    animation: float1 4s ease-in-out infinite alternate;
+}
+
+.bubble-2 {
+    width: 200px;
+    height: 200px;
+    top: 60%;
+    right: 15%;
+    animation: float2 8s ease-in-out infinite alternate;
+}
+
+.bubble-3 {
+    width: 350px;
+    height: 350px;
+    top: 40%;
+    left: 80%;
+    animation: float3 7s ease-in-out infinite alternate;
+}
+
+.bubble-4 {
+    width: 100px;
+    height: 100px;
+    top: 80%;
+    left: 20%;
+    animation: float1 9s ease-in-out infinite alternate;
+}
+
+.bubble-5 {
+    width: 150px;
+    height: 150px;
+    top: 10%;
+    right: 30%;
+    animation: float2 5s ease-in-out infinite alternate;
+}
+
+/* Keyframe Animations (Must stay global) */
+@keyframes float1 {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    50% { transform: translate(15px, 20px) scale(1.1) rotate(180deg); }
+    100% { transform: translate(30px, 40px) scale(1.05) rotate(360deg); }
+}
+@keyframes float2 {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    50% { transform: translate(-20px, -15px) scale(0.9) rotate(-180deg); }
+    100% { transform: translate(-40px, -30px) scale(0.95) rotate(-360deg); }
+}
+@keyframes float3 {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    50% { transform: translate(10px, -20px) scale(1.15) rotate(90deg); }
+    100% { transform: translate(25px, -35px) scale(1.03) rotate(180deg); }
+}
+
+/* Responsive reductions */
+@media (max-width: 900px) {
+    .bg-circles-container { top: -12vh; bottom: -12vh; left: -6vw; right: -6vw; }
+    .bubble { filter: blur(16px); opacity: 0.7; }
+}
+@media (max-width: 480px) {
+    .bg-circles-container { top: -8vh; bottom: -8vh; left: -4vw; right: -4vw; }
+    .bubble { filter: blur(12px); opacity: 0.55; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .bubble { animation: none !important; transition: none !important; }
+}
+
+/* Ensure main content sits above the fixed bubble layer */
+.content-wrapper,
+.landing-page,
+.login-page-container,
+.about-page-container {
+    position: relative;
+    z-index: 1;
+}
